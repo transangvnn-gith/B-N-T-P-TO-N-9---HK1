@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐỀ SỐ 05 – ÔN TẬP CUỐI HỌC KÌ I TOÁN 9 – Tự luyện Toán 9 (KNTT)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+:root {
+  --primary: #1e40af;
+  --primary-light: #3b82f6;
+  --primary-bg: #eff6ff;
+  --secondary: #0f766e;
+  --accent: #d97706;
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: 60px;
+}
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: white;
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.header-title h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2px; }
+.header-title p { font-size: 0.85rem; opacity: 0.9; }
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mode-switch {
+  display: flex;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 4px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mode-btn.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.timer-box {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 7px 14px;
+  border-radius: 8px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #f59e0b;
+}
+.timer-box.urgent { background: #fee2e2; color: #b91c1c; border-color: #ef4444; animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+.container {
+  max-width: 1020px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.info-banner {
+  background: var(--card);
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.student-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.student-inputs input {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.question-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--primary-bg);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.q-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.q-points {
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+.q-body { font-size: 1rem; margin-bottom: 16px; }
+.svg-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px;
+}
+.svg-caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 8px;
+}
+.sub-part {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.sub-part-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.sub-pts {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  background: #ccfbf1;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.ans-input {
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  min-width: 180px;
+  transition: border-color 0.2s;
+}
+.ans-input:focus { outline: none; border-color: var(--primary-light); }
+.ans-input.correct { border-color: var(--success); background: var(--success-bg); }
+.ans-input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+select.ans-select {
+  padding: 7px 10px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.93rem;
+  background: white;
+  cursor: pointer;
+}
+select.ans-select.correct { border-color: var(--success); background: var(--success-bg); }
+select.ans-select.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.radio-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.radio-label:hover { background: var(--primary-bg); }
+.radio-label.correct-opt { border-color: var(--success); background: var(--success-bg); font-weight: 600; }
+.radio-label.wrong-opt { border-color: var(--danger); background: var(--danger-bg); }
+.proof-box {
+  background: white;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  padding: 14px;
+  line-height: 2.1;
+}
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.btn {
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn:hover { opacity: 0.92; }
+.btn:active { transform: scale(0.98); }
+.btn-check { background: var(--primary); color: white; }
+.btn-hint { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+.btn-sol { background: #e0e7ff; color: #1e40af; border: 1px solid #818cf8; }
+.btn-submit-exam {
+  background: #15803d;
+  color: white;
+  font-size: 1.05rem;
+  padding: 13px 28px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(21,128,61,0.3);
+}
+.btn-reset { background: #64748b; color: white; }
+.feedback-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.fb-ok { background: var(--success-bg); color: var(--success); }
+.fb-err { background: var(--danger-bg); color: var(--danger); }
+.hint-panel, .sol-panel {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  display: none;
+}
+.hint-panel {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+}
+.hint-panel h4 { color: #b45309; margin-bottom: 8px; font-size: 0.95rem; }
+.hint-step {
+  padding: 6px 0;
+  border-bottom: 1px dashed #fde68a;
+  display: none;
+}
+.hint-step.visible { display: block; }
+.sol-panel {
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+}
+.sol-panel h4 { color: #15803d; margin-bottom: 10px; font-size: 0.98rem; }
+.sol-content p { margin-bottom: 8px; }
+.exam-footer-bar {
+  text-align: center;
+  margin-top: 28px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+/* Result Modal / Report Card */
+.report-card {
+  display: none;
+  background: white;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.report-header {
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.report-header h2 { color: var(--primary); font-size: 1.35rem; }
+.score-big {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--danger);
+  margin: 10px 0;
+}
+.score-big.high { color: var(--success); }
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.92rem;
+}
+.report-table th, .report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  text-align: left;
+}
+.report-table th { background: var(--primary-bg); color: var(--primary); }
+@media print {
+  header, .q-actions, .exam-footer-bar, .mode-switch { display: none !important; }
+  .report-card { display: block !important; box-shadow: none; border: 1px solid #000; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>ĐỀ SỐ 05 – ÔN TẬP CUỐI HỌC KÌ I TOÁN 9</h1>
+      <p>Chương trình GDPT 2018 – Kết nối tri thức với cuộc sống (Phụ lục 5 Sở GD&ĐT TP.HCM)</p>
+    </div>
+    <div class="controls-bar">
+      <div class="timer-box" id="timer-box">⏱️ Còn lại: <span id="timer-text">90:00</span></div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btn-mode-practice" onclick="switchMode('practice')">📖 Tự luyện</button>
+        <button class="mode-btn" id="btn-mode-exam" onclick="switchMode('exam')">⏱️ Thi thử (90p)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="info-banner">
+    <div>
+      <strong>Cấu trúc Phụ lục 5 (Sở GD&ĐT TP.HCM)</strong> • Tổng điểm: <strong>10,0 điểm</strong> • Bộ sách: <em>Kết nối tri thức với cuộc sống</em>
+    </div>
+    <div class="student-inputs">
+      <input type="text" id="student-name" placeholder="Họ và tên học sinh..." />
+      <input type="text" id="student-class" placeholder="Lớp (VD: 9/6)" style="width:120px;" />
+    </div>
+  </div>
+
+  
+<!-- CÂU 1 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 1. Rút gọn biểu thức chứa căn bậc hai</span>
+    <span class="q-points">1,0 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Rút gọn các biểu thức sau:</p>
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>a) $A = \sqrt{28} - 2\sqrt{63} + \sqrt{112}$</span>
+        <span class="sub-pts">0,5 điểm</span>
+      </div>
+      <div class="input-group">
+        <label for="d5_q1a">Nhập kết quả rút gọn $A =$</label>
+        <input type="text" id="d5_q1a" class="ans-input" placeholder="VD: 0" />
+      </div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>b) $B = \dfrac{3}{\sqrt{7}-2} - \dfrac{3}{\sqrt{7}+2} + \sqrt{(2-\sqrt{7})^2}$</span>
+        <span class="sub-pts">0,5 điểm</span>
+      </div>
+      <p style="margin-bottom:6px; font-size:0.93rem; color:#475569;">Chọn giá trị rút gọn đúng của biểu thức $B$:</p>
+      <div class="radio-options">
+        <label class="radio-label"><input type="radio" name="d5_q1b" value="A" /> <span>$\sqrt{7} + 2$</span></label>
+        <label class="radio-label"><input type="radio" name="d5_q1b" value="B" /> <span>$\sqrt{7} - 2$</span></label>
+        <label class="radio-label"><input type="radio" name="d5_q1b" value="C" /> <span>$6 - \sqrt{7}$</span></label>
+        <label class="radio-label"><input type="radio" name="d5_q1b" value="D" /> <span>$2 - \sqrt{7}$</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(0)">✔️ Kiểm tra Câu 1</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q0" onclick="showNextHint(0)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(0)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q0" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q0" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 1):</h4>
+    <div class="hint-step"><strong>Bước 1 (Câu a):</strong> Đưa thừa số ra ngoài dấu căn với $\sqrt{28}=\sqrt{4\cdot 7}$, $\sqrt{63}=\sqrt{9\cdot 7}$, $\sqrt{112}=\sqrt{16\cdot 7}$.</div>
+    <div class="hint-step"><strong>Bước 2 (Câu b):</strong> Trục căn thức ở mẫu cho $\dfrac{3}{\sqrt{7}-2}$ và $\dfrac{3}{\sqrt{7}+2}$, đồng thời dùng hằng đẳng thức $\sqrt{A^2}=|A|$ với $\sqrt{(2-\sqrt{7})^2}=|2-\sqrt{7}|$.</div>
+    <div class="hint-step"><strong>Bước 3 (Câu b):</strong> Vì $2=\sqrt{4}<\sqrt{7}$ nên $2-\sqrt{7}<0$, do đó $|2-\sqrt{7}|=\sqrt{7}-2$. Thu gọn các hạng tử đồng dạng.</div>
+  </div>
+  <div id="sol-q0" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 1):</h4>
+    <div class="sol-content">
+      <p><strong>a)</strong> $A = \sqrt{4\cdot 7} - 2\sqrt{9\cdot 7} + \sqrt{16\cdot 7}$</p>
+      <p>$= 2\sqrt{7} - 2\cdot 3\sqrt{7} + 4\sqrt{7}$</p>
+      <p>$= 2\sqrt{7} - 6\sqrt{7} + 4\sqrt{7} = 0$.</p>
+      <p><strong>b)</strong> $B = \dfrac{3(\sqrt{7}+2)}{(\sqrt{7}-2)(\sqrt{7}+2)} - \dfrac{3(\sqrt{7}-2)}{(\sqrt{7}+2)(\sqrt{7}-2)} + |2-\sqrt{7}|$</p>
+      <p>Vì $2 = \sqrt{4} < \sqrt{7}$ nên $2 - \sqrt{7} < 0$, do đó $|2 - \sqrt{7}| = \sqrt{7} - 2$.</p>
+      <p>Suy ra: $B = \dfrac{3(\sqrt{7}+2)}{7-4} - \dfrac{3(\sqrt{7}-2)}{7-4} + \sqrt{7} - 2$</p>
+      <p>$= (\sqrt{7}+2) - (\sqrt{7}-2) + \sqrt{7} - 2$</p>
+      <p>$= \sqrt{7} + 2 - \sqrt{7} + 2 + \sqrt{7} - 2 = \sqrt{7} + 2$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU 2 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 2. Giải phương trình và bất phương trình</span>
+    <span class="q-points">2,5 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Giải các phương trình và bất phương trình sau:</p>
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>a) $(5x-2)(x+4) - (5x-2)(3-2x) = 0$</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="input-group">
+        <label>Nghiệm thứ nhất $x_1 =$</label>
+        <input type="text" id="d5_q2a_1" class="ans-input" style="min-width:120px;" placeholder="Phân số a/b hoặc số thập phân" />
+        <label>Nghiệm thứ hai $x_2 =$</label>
+        <input type="text" id="d5_q2a_2" class="ans-input" style="min-width:120px;" placeholder="Phân số a/b hoặc số thập phân" />
+      </div>
+      <small style="color:#64748b;">(Nhập theo thứ tự tăng dần: nghiệm âm trước, nghiệm dương sau; dạng phân số tối giản VD: -1/3 và 2/5)</small>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>b) $\dfrac{4}{x+1} - \dfrac{2}{x-2} = \dfrac{5x-7}{(x+1)(x-2)}$</span>
+        <span class="sub-pts">1,0 điểm</span>
+      </div>
+      <div class="input-group">
+        <label>Điều kiện xác định: $x \neq$</label>
+        <select id="d5_q2b_dk" class="ans-select">
+          <option value="">-- Chọn ĐKXĐ --</option>
+          <option value="ok">x ≠ -1 và x ≠ 2</option>
+          <option value="w1">x ≠ 1 và x ≠ -2</option>
+          <option value="w2">x ≠ -1 hoặc x ≠ 2</option>
+        </select>
+        <label>Kết luận nghiệm:</label>
+        <select id="d5_q2b_ans" class="ans-select">
+          <option value="">-- Chọn kết luận --</option>
+          <option value="vn">Phương trình vô nghiệm (x = -1 bị loại)</option>
+          <option value="x1">Phương trình có nghiệm x = -1</option>
+          <option value="x2">Phương trình có nghiệm x = 2</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>c) $3(2x-1) - 4(x+2) > 5$</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="input-group">
+        <label>Nghiệm của bất phương trình là:</label>
+        <select id="d5_q2c" class="ans-select">
+          <option value="">-- Chọn tập nghiệm --</option>
+          <option value="gt8">x &gt; 8</option>
+          <option value="lt8">x &lt; 8</option>
+          <option value="ge8">x ≥ 8</option>
+          <option value="gt-8">x &gt; -8</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(1)">✔️ Kiểm tra Câu 2</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q1" onclick="showNextHint(1)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(1)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q1" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q1" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 2):</h4>
+    <div class="hint-step"><strong>Câu a:</strong> Đặt nhân tử chung $(5x-2)$ ra ngoài để đưa về phương trình tích $(5x-2)(3x+1)=0$.</div>
+    <div class="hint-step"><strong>Câu b:</strong> Tìm ĐKXĐ $x \neq -1$ và $x \neq 2$, quy đồng khử mẫu được $4(x-2)-2(x+1)=5x-7$, sau đó đối chiếu nghiệm tìm được với ĐKXĐ.</div>
+    <div class="hint-step"><strong>Câu c:</strong> Nhân phá ngoặc và chuyển vế: $6x-3-4x-8>5 \Leftrightarrow 2x>16$.</div>
+  </div>
+  <div id="sol-q1" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 2):</h4>
+    <div class="sol-content">
+      <p><strong>a)</strong> $(5x-2)(x+4) - (5x-2)(3-2x) = 0$</p>
+      <p>$(5x-2)[(x+4) - (3-2x)] = 0$</p>
+      <p>$(5x-2)(x+4-3+2x) = 0$</p>
+      <p>$(5x-2)(3x+1) = 0$</p>
+      <p>$5x-2 = 0$ hay $3x+1 = 0$</p>
+      <p>$5x = 2$ hay $3x = -1$</p>
+      <p>$x = \dfrac{2}{5}$ hay $x = -\dfrac{1}{3}$.</p>
+      <p>Vậy phương trình đã cho có hai nghiệm là $x = \dfrac{2}{5}$ và $x = -\dfrac{1}{3}$.</p>
+      <hr style="margin:8px 0; border:none; border-top:1px dashed #cbd5e1;" />
+      <p><strong>b)</strong> $\dfrac{4}{x+1} - \dfrac{2}{x-2} = \dfrac{5x-7}{(x+1)(x-2)}$</p>
+      <p>Điều kiện xác định (ĐKXĐ): $x \neq -1$ và $x \neq 2$.</p>
+      <p>Mẫu chung: $(x+1)(x-2)$.</p>
+      <p>Quy đồng mẫu thức hai vế: $\dfrac{4(x-2)}{(x+1)(x-2)} - \dfrac{2(x+1)}{(x+1)(x-2)} = \dfrac{5x-7}{(x+1)(x-2)}$</p>
+      <p>Khử mẫu, ta được: $4(x-2) - 2(x+1) = 5x-7$</p>
+      <p>$4x - 8 - 2x - 2 = 5x - 7$</p>
+      <p>$2x - 10 = 5x - 7$</p>
+      <p>$2x - 5x = -7 + 10$</p>
+      <p>$-3x = 3$</p>
+      <p>$x = -1$ (không thỏa mãn ĐKXĐ, loại).</p>
+      <p>Vậy phương trình đã cho vô nghiệm.</p>
+      <hr style="margin:8px 0; border:none; border-top:1px dashed #cbd5e1;" />
+      <p><strong>c)</strong> $3(2x-1) - 4(x+2) > 5$</p>
+      <p>$6x - 3 - 4x - 8 > 5$</p>
+      <p>$2x - 11 > 5$</p>
+      <p>$2x > 16$</p>
+      <p>$x > 8$.</p>
+      <p>Vậy nghiệm của bất phương trình là $x > 8$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU 3 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 3. Ứng dụng tỉ số lượng giác góc nhọn (Thả diều)</span>
+    <span class="q-points">1,0 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Một bạn nhỏ thả diều trên một bãi đất phẳng. Khi sợi dây diều được thả hết chiều dài $AB = 60\text{ m}$ và căng thẳng, dây diều tạo với phương nằm ngang một góc $\widehat{BAH} = 48^\circ$. Tính độ cao của con diều so với mặt đất, biết tay cầm diều của bạn nhỏ cách mặt đất $1,2\text{ m}$ (kết quả làm tròn đến chữ số thập phân thứ nhất).</p>
+    <div class="svg-container">
+      <svg width="340" height="270" viewBox="0 0 340 270" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ground line -->
+        <line x1="20" y1="240" x2="320" y2="240" stroke="#1e293b" stroke-width="3.5" />
+        <!-- Hand height segment -->
+        <line x1="65" y1="200" x2="65" y2="240" stroke="#475569" stroke-width="2.5" />
+        <text x="22" y="225" fill="#475569" font-size="13" font-weight="600">1,2 m</text>
+        <!-- Horizontal dashed AH -->
+        <line x1="65" y1="200" x2="265" y2="200" stroke="#64748b" stroke-width="2" stroke-dasharray="6,5" />
+        <!-- Vertical dashed BH and below -->
+        <line x1="265" y1="30" x2="265" y2="240" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="7,5" />
+        <!-- Right angle symbol at H -->
+        <polyline points="249,200 249,184 265,184" fill="none" stroke="#1e293b" stroke-width="1.8" />
+        <!-- Angle arc 48 deg -->
+        <path d="M 105 200 A 40 40 0 0 0 92 170" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        <text x="112" y="185" fill="#2563eb" font-size="14" font-weight="700">48°</text>
+        <!-- Kite string AB -->
+        <line x1="65" y1="200" x2="265" y2="30" stroke="#dc2626" stroke-width="3.5" />
+        <text x="128" y="102" fill="#dc2626" font-size="14" font-weight="700" transform="rotate(-40 128 102)">60 m</text>
+        <!-- Points -->
+        <circle cx="65" cy="200" r="4.5" fill="#0f172a" />
+        <text x="48" y="196" fill="#0f172a" font-size="15" font-weight="700">A</text>
+        <circle cx="265" cy="30" r="4.5" fill="#0f172a" />
+        <text x="274" y="34" fill="#0f172a" font-size="15" font-weight="700">B</text>
+        <circle cx="265" cy="200" r="4.5" fill="#0f172a" />
+        <text x="274" y="205" fill="#0f172a" font-size="15" font-weight="700">H</text>
+      </svg>
+      <div class="svg-caption">Hình 5.1 – Minh họa Đề 05, Câu 3</div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>Nhập kết quả tính toán (làm tròn đến chữ số thập phân thứ nhất):</span>
+        <span class="sub-pts">1,0 điểm</span>
+      </div>
+      <div class="input-group">
+        <label for="d5_q3">Độ cao của con diều so với mặt đất $h \approx$</label>
+        <input type="text" id="d5_q3" class="ans-input" placeholder="VD: 45,8" />
+        <span>(m)</span>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(2)">✔️ Kiểm tra Câu 3</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q2" onclick="showNextHint(2)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(2)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q2" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q2" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 3):</h4>
+    <div class="hint-step"><strong>Bước 1:</strong> Xét $\Delta AHB$ vuông tại $H$, tính cạnh góc vuông $BH = AB \cdot \sin\widehat{BAH} = 60 \cdot \sin 48^\circ$.</div>
+    <div class="hint-step"><strong>Bước 2:</strong> Cộng thêm chiều cao tay cầm diều cách mặt đất $1,2\text{ m}$: $h = BH + 1,2$, rồi làm tròn đến chữ số thập phân thứ nhất.</div>
+  </div>
+  <div id="sol-q2" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 3):</h4>
+    <div class="sol-content">
+      <p>Xét $\Delta AHB$ vuông tại $H$, có $AB = 60\text{ m}$ và $\widehat{BAH} = 48^\circ$.</p>
+      <p>Theo hệ thức giữa cạnh và góc trong tam giác vuông, ta có:</p>
+      <p>$BH = AB \cdot \sin\widehat{BAH} = 60 \cdot \sin 48^\circ \approx 60 \cdot 0,7431 \approx 44,59\text{ (m)}$.</p>
+      <p>Vì tay cầm diều của bạn nhỏ cách mặt đất $1,2\text{ m}$ nên độ cao của con diều so với mặt đất là:</p>
+      <p>$h = BH + 1,2 \approx 44,59 + 1,2 = 45,79 \approx 45,8\text{ (m)}$.</p>
+      <p>Vậy độ cao của con diều so với mặt đất khoảng $45,8\text{ m}$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU 4 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 4. Biểu thức đại số & Bài toán thực tế sân khấu ngoài trời</span>
+    <span class="q-points">1,5 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Một sân khấu ngoài trời có dạng gồm một hình chữ nhật $ABCD$ có chiều dài $AB = x\text{ (m)}$, chiều rộng $BC = y\text{ (m)}$ ghép liền với một nửa hình tròn đường kính $BC$ ở phía bên phải.</p>
+    <div class="svg-container">
+      <svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Filled shape -->
+        <path d="M 65 35 L 255 35 A 70 70 0 0 1 255 175 L 65 175 Z" fill="#dbeafe" />
+        <!-- Rectangle outer edges -->
+        <polyline points="255,35 65,35 65,175 255,175" fill="none" stroke="#1e293b" stroke-width="3" />
+        <!-- Dashed BC -->
+        <line x1="255" y1="35" x2="255" y2="175" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,5" />
+        <!-- Semicircle arc -->
+        <path d="M 255 35 A 70 70 0 0 1 255 175" fill="none" stroke="#2563eb" stroke-width="3" />
+        <!-- Labels -->
+        <text x="48" y="30" fill="#0f172a" font-size="15" font-weight="700">A</text>
+        <text x="260" y="30" fill="#0f172a" font-size="15" font-weight="700">B</text>
+        <text x="260" y="192" fill="#0f172a" font-size="15" font-weight="700">C</text>
+        <text x="48" y="192" fill="#0f172a" font-size="15" font-weight="700">D</text>
+        <text x="22" y="110" fill="#0f172a" font-size="14" font-weight="600" transform="rotate(-90 36 110)">y (m)</text>
+        <text x="145" y="198" fill="#0f172a" font-size="14" font-weight="600">x (m)</text>
+      </svg>
+      <div class="svg-caption">Hình 5.2 – Minh họa Đề 05, Câu 4</div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>a) Viết biểu thức thu gọn biểu thị chu vi $P$ (độ dài đường viền bao quanh bên ngoài) và diện tích $S$ của sân khấu theo $x$ và $y$.</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="input-group">
+        <label>Biểu thức chu vi $P =$</label>
+        <select id="d5_q4a_p" class="ans-select">
+          <option value="">-- Chọn biểu thức P --</option>
+          <option value="ok">2x + y + (1/2)πy</option>
+          <option value="w1">2x + 2y + (1/2)πy</option>
+          <option value="w2">2x + y + πy</option>
+        </select>
+        <label>Biểu thức diện tích $S =$</label>
+        <select id="d5_q4a_s" class="ans-select">
+          <option value="">-- Chọn biểu thức S --</option>
+          <option value="ok">xy + (1/8)πy²</option>
+          <option value="w1">xy + (1/2)πy²</option>
+          <option value="w2">xy + (1/4)πy²</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>b) Tính chu vi $P$ và diện tích $S$ của sân khấu khi $x = 15\text{ m}, y = 10\text{ m}$ (lấy $\pi \approx 3,14$).</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="input-group">
+        <label for="d5_q4b_p">Chu vi $P \approx$</label>
+        <input type="text" id="d5_q4b_p" class="ans-input" style="min-width:120px;" placeholder="VD: 55,7" />
+        <span>(m) &nbsp;&nbsp;</span>
+        <label for="d5_q4b_s">Diện tích $S \approx$</label>
+        <input type="text" id="d5_q4b_s" class="ans-input" style="min-width:120px;" placeholder="VD: 189,25" />
+        <span>($\text{m}^2$)</span>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(3)">✔️ Kiểm tra Câu 4</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q3" onclick="showNextHint(3)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(3)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q3" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q3" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 4):</h4>
+    <div class="hint-step"><strong>Bước 1 (Câu a):</strong> Bán kính nửa hình tròn là $R = \dfrac{y}{2}$. Độ dài nửa đường tròn là $l = \dfrac{1}{2}\pi y$. Chu vi bao quanh bên ngoài chỉ gồm $AB + AD + DC + l$ (không tính đoạn $BC$ nằm bên trong).</div>
+    <div class="hint-step"><strong>Bước 2 (Câu a):</strong> Diện tích sân khấu bằng tổng diện tích hình chữ nhật $xy$ và diện tích nửa hình tròn $\dfrac{1}{2}\pi R^2 = \dfrac{1}{8}\pi y^2$.</div>
+    <div class="hint-step"><strong>Bước 3 (Câu b):</strong> Thay $x=15, y=10, \pi \approx 3,14$ vào hai biểu thức đã lập.</div>
+  </div>
+  <div id="sol-q3" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 4):</h4>
+    <div class="sol-content">
+      <p><strong>a)</strong> Nửa hình tròn có đường kính $BC = y$ nên bán kính là $R = \dfrac{y}{2}$.</p>
+      <p>• Độ dài nửa đường tròn đường kính $BC$ là: $l = \dfrac{1}{2} \cdot \pi y = \dfrac{1}{2}\pi y$.</p>
+      <p>Chu vi $P$ (đường viền bao quanh bên ngoài gồm $AB, AD, DC$ và nửa đường tròn) là:</p>
+      <p>$P = AB + AD + DC + l = x + y + x + \dfrac{1}{2}\pi y = 2x + y + \dfrac{1}{2}\pi y$.</p>
+      <p>• Diện tích hình chữ nhật $ABCD$ là: $S_{ABCD} = xy$.</p>
+      <p>Diện tích nửa hình tròn đường kính $BC$ là: $S_{\text{nửa tròn}} = \dfrac{1}{2}\pi R^2 = \dfrac{1}{2}\pi \left(\dfrac{y}{2}\right)^2 = \dfrac{1}{8}\pi y^2$.</p>
+      <p>Diện tích sân khấu $S$ theo $x$ và $y$ là: $S = xy + \dfrac{1}{8}\pi y^2$.</p>
+      <p><strong>b)</strong> Thay $x = 15\text{ m}$, $y = 10\text{ m}$ và $\pi \approx 3,14$ vào các biểu thức ở câu a, ta được:</p>
+      <p>• $P \approx 2 \cdot 15 + 10 + \dfrac{1}{2} \cdot 3,14 \cdot 10 = 30 + 10 + 15,7 = 55,7\text{ (m)}$.</p>
+      <p>• $S \approx 15 \cdot 10 + \dfrac{1}{8} \cdot 3,14 \cdot 10^2 = 150 + 39,25 = 189,25\text{ (m}^2)$.</p>
+      <p>Vậy chu vi sân khấu khoảng $55,7\text{ m}$ và diện tích sân khấu khoảng $189,25\text{ m}^2$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU 5 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 5. Giải bài toán bằng cách lập phương trình</span>
+    <span class="q-points">1,5 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Một người đi xe máy từ tỉnh A đến tỉnh B cách nhau $90\text{ km}$ với vận tốc dự định. Sau khi đi được $1\text{ giờ}$, người đó dừng lại nghỉ $15\text{ phút}$. Để đến tỉnh B đúng thời gian đã định, trên quãng đường còn lại người đó phải tăng vận tốc thêm $10\text{ km/h}$. Tính vận tốc dự định của người đi xe máy.</p>
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>Chọn phương trình đúng và nhập đáp số cuối cùng:</span>
+        <span class="sub-pts">1,5 điểm</span>
+      </div>
+      <div class="input-group" style="margin-bottom:10px;">
+        <label>Phương trình biểu thị bài toán (với $x$ là vận tốc dự định):</label>
+        <select id="d5_q5_eq" class="ans-select">
+          <option value="">-- Chọn phương trình --</option>
+          <option value="ok">1 + 1/4 + (90 - x)/(x + 10) = 90/x</option>
+          <option value="w1">1 + 15 + (90 - x)/(x + 10) = 90/x</option>
+          <option value="w2">1 + 1/4 + (90 - x)/(x - 10) = 90/x</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="d5_q5_ans">Vận tốc dự định của người đi xe máy là:</label>
+        <input type="text" id="d5_q5_ans" class="ans-input" style="min-width:120px;" placeholder="VD: 40" />
+        <span>(km/h)</span>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(4)">✔️ Kiểm tra Câu 5</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q4" onclick="showNextHint(4)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(4)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q4" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q4" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 5):</h4>
+    <div class="hint-step"><strong>Bước 1:</strong> Đổi $15\text{ phút} = \dfrac{1}{4}\text{ giờ}$. Gọi vận tốc dự định là $x\text{ (km/h)}$ ($0 < x < 90$). Thời gian dự định là $\dfrac{90}{x}$ (giờ).</div>
+    <div class="hint-step"><strong>Bước 2:</strong> Sau $1\text{ giờ}$ đầu đi được $x\text{ (km)}$, quãng đường còn lại là $90-x\text{ (km)}$ đi với vận tốc $x+10\text{ (km/h)}$ hết $\dfrac{90-x}{x+10}$ (giờ).</div>
+    <div class="hint-step"><strong>Bước 3:</strong> Lập phương trình $1 + \dfrac{1}{4} + \dfrac{90-x}{x+10} = \dfrac{90}{x}$, quy đồng đưa về $x^2 + 50x - 3600 = 0$.</div>
+  </div>
+  <div id="sol-q4" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 5):</h4>
+    <div class="sol-content">
+      <p>Đổi: $15\text{ phút} = \dfrac{1}{4}\text{ giờ}$.</p>
+      <p>Gọi vận tốc dự định của người đi xe máy là $x\text{ (km/h)}$. Điều kiện: $0 < x < 90$.</p>
+      <p>• Thời gian dự định đi hết quãng đường $AB$ là: $\dfrac{90}{x}$ (giờ).</p>
+      <p>• Sau $1\text{ giờ}$ đầu, quãng đường người đó đã đi là $x\text{ (km)}$, quãng đường còn lại là $90 - x\text{ (km)}$.</p>
+      <p>• Vận tốc trên quãng đường còn lại là: $x + 10\text{ (km/h)}$.</p>
+      <p>• Thời gian đi hết quãng đường còn lại là: $\dfrac{90-x}{x+10}$ (giờ).</p>
+      <p>Vì người đó đến tỉnh B đúng thời gian đã định nên ta có phương trình:</p>
+      <p>$1 + \dfrac{1}{4} + \dfrac{90-x}{x+10} = \dfrac{90}{x}$</p>
+      <p>$\dfrac{5}{4} + \dfrac{90-x}{x+10} = \dfrac{90}{x}$</p>
+      <p>Mẫu chung: $4x(x+10)$ (với $0 < x < 90$ nên $4x(x+10) \neq 0$).</p>
+      <p>Quy đồng mẫu thức hai vế: $\dfrac{5x(x+10)}{4x(x+10)} + \dfrac{4x(90-x)}{4x(x+10)} = \dfrac{360(x+10)}{4x(x+10)}$</p>
+      <p>Khử mẫu, ta được: $5x(x+10) + 4x(90-x) = 360(x+10)$</p>
+      <p>$5x^2 + 50x + 360x - 4x^2 = 360x + 3600$</p>
+      <p>$x^2 + 50x - 3600 = 0$</p>
+      <p>$x^2 + 90x - 40x - 3600 = 0$</p>
+      <p>$x(x+90) - 40(x+90) = 0$</p>
+      <p>$(x-40)(x+90) = 0$</p>
+      <p>$x - 40 = 0$ hay $x + 90 = 0$</p>
+      <p>$x = 40$ (thỏa mãn ĐK, nhận) hay $x = -90$ (không thỏa mãn ĐK, loại).</p>
+      <p>Vậy vận tốc dự định của người đi xe máy là $40\text{ km/h}$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CÂU 6 -->
+<div class="question-card">
+  <div class="q-header">
+    <span class="q-title">Câu 6. Hình học tổng hợp (Đường tròn, tiếp tuyến, cát tuyến)</span>
+    <span class="q-points">2,5 điểm</span>
+  </div>
+  <div class="q-body">
+    <p>Từ một điểm $M$ nằm ngoài đường tròn $(O; R)$, vẽ tiếp tuyến $MA$ với đường tròn ($A$ là tiếp điểm) và cát tuyến $MBC$ đi qua tâm $O$ sao cho $B$ nằm giữa $M$ và $C$. Kẻ $AH \perp MC$ tại $H$.</p>
+    <p>a) Chứng minh $AB \perp AC$ và $MA^2 = MB \cdot MC$.</p>
+    <p>b) Chứng minh $AB$ là tia phân giác của góc $MAH$.</p>
+    <p>c) Cho $R = 4\text{ cm}$ và $MA = 3\text{ cm}$. Tính độ dài đoạn thẳng $AH$ và chu vi tam giác $ABC$.</p>
+
+    <div class="svg-container">
+      <svg width="420" height="310" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg">
+        <!-- Circle (O, R=120) at O(240, 155) -->
+        <circle cx="240" cy="155" r="120" fill="none" stroke="#2563eb" stroke-width="2.5" />
+        <!-- Line MC: M(40, 155), B(120, 155), H(153.6, 155), O(240, 155), C(360, 155) -->
+        <line x1="40" y1="155" x2="360" y2="155" stroke="#1e293b" stroke-width="2.2" />
+        <!-- Tangent MA: A(153.6, 72) -->
+        <line x1="40" y1="155" x2="153.6" y2="72" stroke="#dc2626" stroke-width="2.8" />
+        <!-- Radius OA dashed -->
+        <line x1="153.6" y1="72" x2="240" y2="155" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
+        <!-- Altitude AH -->
+        <line x1="153.6" y1="72" x2="153.6" y2="155" stroke="#15803d" stroke-width="2.4" />
+        <!-- Chords AB and AC -->
+        <line x1="153.6" y1="72" x2="120" y2="155" stroke="#1e293b" stroke-width="2" />
+        <line x1="153.6" y1="72" x2="360" y2="155" stroke="#1e293b" stroke-width="2" />
+        <!-- Right angle at H -->
+        <polyline points="153.6,141 167.6,141 167.6,155" fill="none" stroke="#15803d" stroke-width="1.8" />
+        <!-- Right angle at A (OAM) -->
+        <polyline points="143,80 151,90 162,81" fill="none" stroke="#dc2626" stroke-width="1.6" />
+        <!-- Points & Labels -->
+        <circle cx="40" cy="155" r="4" fill="#0f172a" />
+        <text x="20" y="160" fill="#0f172a" font-size="14" font-weight="700">M</text>
+        <circle cx="120" cy="155" r="4" fill="#0f172a" />
+        <text x="114" y="175" fill="#0f172a" font-size="14" font-weight="700">B</text>
+        <circle cx="153.6" cy="155" r="4" fill="#0f172a" />
+        <text x="150" y="175" fill="#15803d" font-size="14" font-weight="700">H</text>
+        <circle cx="240" cy="155" r="4" fill="#0f172a" />
+        <text x="235" y="175" fill="#0f172a" font-size="14" font-weight="700">O</text>
+        <circle cx="360" cy="155" r="4" fill="#0f172a" />
+        <text x="368" y="160" fill="#0f172a" font-size="14" font-weight="700">C</text>
+        <circle cx="153.6" cy="72" r="4" fill="#0f172a" />
+        <text x="148" y="58" fill="#dc2626" font-size="14" font-weight="700">A</text>
+      </svg>
+      <div class="svg-caption">Hình 5.3 – Minh họa Đề 05, Câu 6</div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>a) Điền khuyết hoàn thiện chứng minh $AB \perp AC$ và $MA^2 = MB \cdot MC$:</span>
+        <span class="sub-pts">1,0 điểm</span>
+      </div>
+      <div class="proof-box">
+        • Vì cát tuyến $MBC$ đi qua tâm $O$ nên $BC$ là đường kính của $(O;R)$, do đó $\Delta ABC$ có trung tuyến $AO = \dfrac{BC}{2}$ nên $\Delta ABC$ vuông tại
+        <select id="d5_q6a_1" class="ans-select">
+          <option value="">[Chọn]</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+        </select>
+        $\Rightarrow AB \perp AC$.<br/>
+        • Ta có $\widehat{MAB} + \widehat{OAB} = 90^\circ$ (do $MA$ là tiếp tuyến) và $\widehat{OBA} + \widehat{MCA} = 90^\circ$ (trong $\Delta ABC$ vuông). Mà $\Delta OAB$ cân tại $O$ nên $\widehat{OAB} = \widehat{OBA}$, suy ra $\widehat{MAB} =$
+        <select id="d5_q6a_2" class="ans-select">
+          <option value="">[Chọn góc]</option>
+          <option value="MCA">góc MCA</option>
+          <option value="AMC">góc AMC</option>
+          <option value="OAC">góc OAC</option>
+        </select>.<br/>
+        • Xét $\Delta MAB$ và $\Delta MCA$ có $\widehat{AMC}$ chung và $\widehat{MAB} = \widehat{MCA}$ nên $\Delta MAB \sim \Delta MCA$ (g.g), suy ra $\dfrac{MA}{MC} = \dfrac{MB}{MA} \Rightarrow MA^2 = MB \cdot MC$.
+      </div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>b) Chọn bước suy luận đúng để chứng minh $AB$ là tia phân giác của $\widehat{MAH}$:</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="proof-box">
+        • Xét $\Delta AHB$ vuông tại $H$ ($AH \perp MC$), ta có $\widehat{BAH} + \widehat{OBA} = 90^\circ$.<br/>
+        • Mặt khác, theo câu a ta có $\widehat{MAB} + \widehat{OBA} = 90^\circ$.<br/>
+        • Suy ra $\widehat{MAB} = \widehat{BAH}$ (vì
+        <select id="d5_q6b" class="ans-select">
+          <option value="">[Chọn lí do]</option>
+          <option value="ok">cùng phụ với góc OBA</option>
+          <option value="w1">cùng bù với góc OBA</option>
+          <option value="w2">hai góc đối đỉnh</option>
+        </select>). Mà tia $AB$ nằm giữa hai tia $AM$ và $AH$ nên $AB$ là tia phân giác của $\widehat{MAH}$.
+      </div>
+    </div>
+
+    <div class="sub-part">
+      <div class="sub-part-header">
+        <span>c) Nhập kết quả tính toán với $R = 4\text{ cm}, MA = 3\text{ cm}$:</span>
+        <span class="sub-pts">0,75 điểm</span>
+      </div>
+      <div class="input-group">
+        <label for="d5_q6c_ah">Độ dài $AH =$</label>
+        <input type="text" id="d5_q6c_ah" class="ans-input" style="min-width:110px;" placeholder="VD: 2,4" />
+        <span>(cm) &nbsp;&nbsp;</span>
+        <label for="d5_q6c_p">Chu vi $\Delta ABC$ (làm tròn 2 chữ số thập phân) $P_{ABC} \approx$</label>
+        <input type="text" id="d5_q6c_p" class="ans-input" style="min-width:110px;" placeholder="VD: 18,12" />
+        <span>(cm)</span>
+      </div>
+    </div>
+  </div>
+  <div class="q-actions">
+    <button class="btn btn-check practice-only" onclick="checkQuestion(5)">✔️ Kiểm tra Câu 6</button>
+    <button class="btn btn-hint practice-only" id="btn-hint-q5" onclick="showNextHint(5)">💡 Gợi ý từng bước</button>
+    <button class="btn btn-sol practice-only" onclick="toggleSolution(5)">📖 HD giải chi tiết</button>
+  </div>
+  <div id="fb-q5" class="feedback-badge" style="display:none;"></div>
+  <div id="hint-q5" class="hint-panel">
+    <h4>💡 Gợi ý từng bước (Câu 6):</h4>
+    <div class="hint-step"><strong>Câu a:</strong> Trung tuyến $AO$ ứng với cạnh $BC$ bằng $\dfrac{BC}{2}$ nên $\Delta ABC$ vuông tại $A$. Chứng minh $\widehat{MAB}=\widehat{MCA}$ (cùng phụ với hai góc bằng nhau $\widehat{OAB}$ và $\widehat{OBA}$) để có $\Delta MAB \sim \Delta MCA$ (g.g).</div>
+    <div class="hint-step"><strong>Câu b:</strong> Trong $\Delta AHB$ vuông tại $H$, $\widehat{BAH} + \widehat{OBA} = 90^\circ$, kết hợp $\widehat{MAB} + \widehat{OBA} = 90^\circ$.</div>
+    <div class="hint-step"><strong>Câu c:</strong> Tính $OM = \sqrt{OA^2+MA^2} = 5\text{ cm}$. Từ $\Delta AHM \sim \Delta OAM$ tính $AH = \dfrac{OA\cdot MA}{OM} = 2,4\text{ cm}$, $MH = 1,8\text{ cm}$, từ đó suy ra $BH = 0,8\text{ cm}, HC = 7,2\text{ cm}$ và dùng Pythagore tính $AB, AC$.</div>
+  </div>
+  <div id="sol-q5" class="sol-panel">
+    <h4>📖 Lời giải chi tiết (Câu 6):</h4>
+    <div class="sol-content">
+      <p><strong>a) Chứng minh $AB \perp AC$ và $MA^2 = MB \cdot MC$:</strong></p>
+      <p>• Vì cát tuyến $MBC$ đi qua tâm $O$ nên $BC$ là đường kính của đường tròn $(O; R)$, do đó $O$ là trung điểm của $BC$.</p>
+      <p>Xét $\Delta ABC$ có trung tuyến $AO$ thỏa mãn $AO = OB = OC = R = \dfrac{BC}{2}$ nên $\Delta ABC$ vuông tại $A$. Suy ra $AB \perp AC$.</p>
+      <p>• Vì $MA$ là tiếp tuyến của đường tròn $(O)$ tại $A$ nên $OA \perp MA$ ($\widehat{OAM} = 90^\circ$), suy ra $\widehat{MAB} + \widehat{OAB} = 90^\circ$. &nbsp; (1)</p>
+      <p>Xét $\Delta OAB$ có $OA = OB = R$ nên $\Delta OAB$ cân tại $O$, suy ra $\widehat{OAB} = \widehat{OBA}$. &nbsp; (2)</p>
+      <p>Trong $\Delta ABC$ vuông tại $A$, ta có $\widehat{ABC} + \widehat{ACB} = 90^\circ$, hay $\widehat{OBA} + \widehat{MCA} = 90^\circ$. &nbsp; (3)</p>
+      <p>Từ (1), (2), (3) suy ra $\widehat{MAB} = \widehat{MCA}$ (cùng phụ với hai góc bằng nhau là $\widehat{OAB}$ và $\widehat{OBA}$).</p>
+      <p>• Xét $\Delta MAB$ và $\Delta MCA$ có: $\widehat{AMC}$ chung và $\widehat{MAB} = \widehat{MCA}$.</p>
+      <p>Suy ra $\Delta MAB \sim \Delta MCA$ (g.g), do đó $\dfrac{MA}{MC} = \dfrac{MB}{MA} \Rightarrow MA^2 = MB \cdot MC$.</p>
+      <hr style="margin:8px 0; border:none; border-top:1px dashed #cbd5e1;" />
+      <p><strong>b) Chứng minh $AB$ là tia phân giác của $\widehat{MAH}$:</strong></p>
+      <p>• Xét $\Delta AHB$ vuông tại $H$ (vì $AH \perp MC$), ta có $\widehat{BAH} + \widehat{ABH} = 90^\circ$, hay $\widehat{BAH} + \widehat{OBA} = 90^\circ$.</p>
+      <p>• Mặt khác, theo (1) và (2) ở câu a, ta có $\widehat{MAB} + \widehat{OBA} = 90^\circ$.</p>
+      <p>• Suy ra $\widehat{MAB} = \widehat{BAH}$ (cùng phụ với $\widehat{OBA}$).</p>
+      <p>Vì tia $AB$ nằm giữa hai tia $AM$ và $AH$ nên $AB$ là tia phân giác của $\widehat{MAH}$.</p>
+      <hr style="margin:8px 0; border:none; border-top:1px dashed #cbd5e1;" />
+      <p><strong>c) Tính độ dài đoạn thẳng $AH$ và chu vi tam giác $ABC$ khi $R = 4\text{ cm}$ và $MA = 3\text{ cm}$:</strong></p>
+      <p>• Xét $\Delta OAM$ vuông tại $A$, theo định lí Pythagore ta có:</p>
+      <p>$OM^2 = OA^2 + MA^2 = 4^2 + 3^2 = 16 + 9 = 25 \Rightarrow OM = 5\text{ (cm)}$.</p>
+      <p>• Xét $\Delta AHM$ và $\Delta OAM$ có: $\widehat{AHM} = \widehat{OAM} = 90^\circ$ và $\widehat{AMO}$ chung.</p>
+      <p>Suy ra $\Delta AHM \sim \Delta OAM$ (g.g), do đó $\dfrac{AH}{OA} = \dfrac{MA}{OM}$ và $\dfrac{MH}{MA} = \dfrac{MA}{OM}$.</p>
+      <p>Suy ra $AH = \dfrac{OA \cdot MA}{OM} = \dfrac{4 \cdot 3}{5} = 2,4\text{ (cm)}$ và $MH = \dfrac{MA^2}{OM} = \dfrac{3^2}{5} = 1,8\text{ (cm)}$.</p>
+      <p>• Ta có: $BC = 2R = 8\text{ (cm)}$; $MB = OM - OB = 5 - 4 = 1\text{ (cm)}$.</p>
+      <p>Suy ra $BH = MH - MB = 1,8 - 1 = 0,8\text{ (cm)}$ và $HC = BC - BH = 8 - 0,8 = 7,2\text{ (cm)}$.</p>
+      <p>• Áp dụng định lí Pythagore cho $\Delta AHB$ và $\Delta AHC$ vuông tại $H$:</p>
+      <p>$AB = \sqrt{AH^2 + BH^2} = \sqrt{2,4^2 + 0,8^2} = \sqrt{6,4} = \dfrac{4\sqrt{10}}{5}\text{ (cm)}$.</p>
+      <p>$AC = \sqrt{AH^2 + HC^2} = \sqrt{2,4^2 + 7,2^2} = \sqrt{57,6} = \dfrac{12\sqrt{10}}{5}\text{ (cm)}$.</p>
+      <p>• Chu vi tam giác $ABC$ là: $P_{ABC} = AB + AC + BC = \dfrac{4\sqrt{10}}{5} + \dfrac{12\sqrt{10}}{5} + 8 = \dfrac{16\sqrt{10}}{5} + 8 \approx 18,12\text{ (cm)}$.</p>
+    </div>
+  </div>
+</div>
+
+
+  <div class="exam-footer-bar">
+    <button class="btn btn-submit-exam" onclick="submitExam(false)">📝 Nộp bài & Xuất phiếu kết quả</button>
+    <button class="btn btn-reset" style="margin-left:10px; padding:13px 20px;" onclick="if(confirm('Làm lại từ đầu?')) resetAllInputs()">🔄 Làm lại đề</button>
+  </div>
+
+  <div class="report-card" id="report-card">
+    <div class="report-header">
+      <h2>PHIẾU KẾT QUẢ BÀI LÀM KIỂM TRA CUỐI HỌC KÌ I – TOÁN 9</h2>
+      <p id="rep-exam-title" style="font-weight:600; color:#334155;"></p>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+      <div><strong>Học sinh:</strong> <span id="rep-student"></span></div>
+      <div><strong>Thời gian làm bài:</strong> <span id="rep-time"></span></div>
+      <div><strong>Ngày nộp:</strong> <span id="rep-date"></span></div>
+    </div>
+    <div style="text-align:center; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0;">
+      <div>TỔNG ĐIỂM ĐẠT ĐƯỢC</div>
+      <div class="score-big" id="rep-score">0,00 / 10,0 điểm</div>
+      <div id="rep-rank" style="font-weight:600; color:#1e40af;"></div>
+    </div>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Nội dung câu hỏi</th>
+          <th>Điểm tối đa</th>
+          <th>Điểm đạt được</th>
+          <th>Đánh giá</th>
+        </tr>
+      </thead>
+      <tbody id="rep-tbody"></tbody>
+    </table>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn btn-check" onclick="window.print()">🖨️ In / Lưu PDF Phiếu kết quả</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXAM_DATA = {
+  title: "ĐỀ ÔN TẬP CUỐI HỌC KÌ I – TOÁN 9 (ĐỀ SỐ 05)",
+  questions: [
+    {
+      num: 1,
+      topic: "Rút gọn biểu thức chứa căn",
+      totalPoints: 1.0,
+      items: [
+        { type: "text", id: "d5_q1a", answers: ["0"], points: 0.5 },
+        { type: "radio", name: "d5_q1b", answer: "A", points: 0.5 }
+      ]
+    },
+    {
+      num: 2,
+      topic: "Phương trình và bất phương trình",
+      totalPoints: 2.5,
+      items: [
+        { type: "text", id: "d5_q2a_1", answers: ["-1/3"], points: 0.375 },
+        { type: "text", id: "d5_q2a_2", answers: ["2/5", "0.4"], points: 0.375 },
+        { type: "select", id: "d5_q2b_dk", answer: "ok", points: 0.4 },
+        { type: "select", id: "d5_q2b_ans", answer: "vn", points: 0.6 },
+        { type: "select", id: "d5_q2c", answer: "gt8", points: 0.75 }
+      ]
+    },
+    {
+      num: 3,
+      topic: "Tỉ số lượng giác (Thả diều)",
+      totalPoints: 1.0,
+      items: [
+        { type: "text", id: "d5_q3", answers: ["45.8", "45,8"], points: 1.0 }
+      ]
+    },
+    {
+      num: 4,
+      topic: "Biểu thức đại số & Hình học thực tế",
+      totalPoints: 1.5,
+      items: [
+        { type: "select", id: "d5_q4a_p", answer: "ok", points: 0.375 },
+        { type: "select", id: "d5_q4a_s", answer: "ok", points: 0.375 },
+        { type: "text", id: "d5_q4b_p", answers: ["55.7", "55,7"], points: 0.375 },
+        { type: "text", id: "d5_q4b_s", answers: ["189.25", "189,25"], points: 0.375 }
+      ]
+    },
+    {
+      num: 5,
+      topic: "Giải bài toán bằng cách lập phương trình",
+      totalPoints: 1.5,
+      items: [
+        { type: "select", id: "d5_q5_eq", answer: "ok", points: 0.75 },
+        { type: "text", id: "d5_q5_ans", answers: ["40"], points: 0.75 }
+      ]
+    },
+    {
+      num: 6,
+      topic: "Hình học tổng hợp (Đường tròn)",
+      totalPoints: 2.5,
+      items: [
+        { type: "select", id: "d5_q6a_1", answer: "A", points: 0.5 },
+        { type: "select", id: "d5_q6a_2", answer: "MCA", points: 0.5 },
+        { type: "select", id: "d5_q6b", answer: "ok", points: 0.75 },
+        { type: "text", id: "d5_q6c_ah", answers: ["2.4", "2,4", "12/5"], points: 0.375 },
+        { type: "text", id: "d5_q6c_p", answers: ["18.12", "18,12"], points: 0.375 }
+      ]
+    }
+  ]
+};
+
+let currentMode = 'practice'; // 'practice' or 'exam'
+let timerInterval = null;
+let timeLeft = 90 * 60;
+let examSubmitted = false;
+
+function normalizeStr(s) {
+  if (!s) return '';
+  return s.toString().trim().toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/–/g, '-');
+}
+
+function checkItem(item) {
+  if (item.type === 'text') {
+    const el = document.getElementById(item.id);
+    const val = normalizeStr(el.value);
+    const accepted = item.answers.map(a => normalizeStr(a));
+    const ok = accepted.includes(val);
+    el.classList.remove('correct', 'wrong');
+    if (val !== '') el.classList.add(ok ? 'correct' : 'wrong');
+    return ok;
+  } else if (item.type === 'select') {
+    const el = document.getElementById(item.id);
+    const ok = el.value === item.answer;
+    el.classList.remove('correct', 'wrong');
+    if (el.value !== '') el.classList.add(ok ? 'correct' : 'wrong');
+    return ok;
+  } else if (item.type === 'radio') {
+    const radios = document.getElementsByName(item.name);
+    let chosen = '';
+    radios.forEach(r => {
+      const lbl = r.closest('.radio-label');
+      lbl.classList.remove('correct-opt', 'wrong-opt');
+      if (r.checked) {
+        chosen = r.value;
+        lbl.classList.add(chosen === item.answer ? 'correct-opt' : 'wrong-opt');
+      }
+    });
+    return chosen === item.answer;
+  }
+  return false;
+}
+
+function checkQuestion(qIndex) {
+  if (currentMode === 'exam' && !examSubmitted) {
+    alert('Đang ở chế độ Thi thử! Vui lòng bấm "Nộp bài & Chấm điểm" ở cuối trang để xem kết quả.');
+    return;
+  }
+  const q = EXAM_DATA.questions[qIndex];
+  let earned = 0;
+  q.items.forEach(item => {
+    if (checkItem(item)) earned += item.points;
+  });
+  earned = Math.round(earned * 100) / 100;
+  const fb = document.getElementById(`fb-q${qIndex}`);
+  fb.style.display = 'inline-block';
+  fb.className = 'feedback-badge ' + (earned === q.totalPoints ? 'fb-ok' : 'fb-err');
+  fb.innerHTML = `Kết quả Câu ${q.num}: Đạt <strong>${earned.toFixed(2).replace('.', ',')} / ${q.totalPoints.toFixed(1).replace('.', ',')} điểm</strong>`;
+}
+
+function showNextHint(qIndex) {
+  if (currentMode === 'exam' && !examSubmitted) {
+    alert('Đang ở chế độ Thi thử! Không thể xem gợi ý trước khi nộp bài.');
+    return;
+  }
+  const panel = document.getElementById(`hint-q${qIndex}`);
+  panel.style.display = 'block';
+  const steps = panel.querySelectorAll('.hint-step');
+  for (let i = 0; i < steps.length; i++) {
+    if (!steps[i].classList.contains('visible')) {
+      steps[i].classList.add('visible');
+      if (i === steps.length - 1) {
+        const btn = document.getElementById(`btn-hint-q${qIndex}`);
+        if (btn) btn.textContent = '💡 Đã hiện đủ gợi ý';
+      }
+      break;
+    }
+  }
+}
+
+function toggleSolution(qIndex) {
+  if (currentMode === 'exam' && !examSubmitted) {
+    alert('Đang ở chế độ Thi thử! Vui lòng nộp bài để mở khóa Hướng dẫn giải chi tiết.');
+    return;
+  }
+  const panel = document.getElementById(`sol-q${qIndex}`);
+  panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+}
+
+function switchMode(mode) {
+  if (mode === currentMode) return;
+  if (mode === 'exam') {
+    if (!confirm('Bắt đầu chế độ THI THỬ 90 PHÚT?\nHệ thống sẽ làm mới bài làm, ẩn gợi ý & lời giải cho đến khi bạn nộp bài.')) return;
+  }
+  currentMode = mode;
+  examSubmitted = false;
+  document.getElementById('btn-mode-practice').classList.toggle('active', mode === 'practice');
+  document.getElementById('btn-mode-exam').classList.toggle('active', mode === 'exam');
+  resetAllInputs();
+
+  const timerBox = document.getElementById('timer-box');
+  const practiceBtns = document.querySelectorAll('.practice-only');
+  if (mode === 'exam') {
+    timerBox.style.display = 'flex';
+    practiceBtns.forEach(b => b.style.display = 'none');
+    startTimer();
+  } else {
+    timerBox.style.display = 'none';
+    practiceBtns.forEach(b => b.style.display = 'inline-flex');
+    stopTimer();
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  timeLeft = 90 * 60;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      stopTimer();
+      alert('Hết thời gian 90 phút! Hệ thống tự động nộp bài.');
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const el = document.getElementById('timer-text');
+  if (el) el.textContent = str;
+  const box = document.getElementById('timer-box');
+  if (box) {
+    if (timeLeft <= 300) box.classList.add('urgent');
+    else box.classList.remove('urgent');
+  }
+}
+
+function resetAllInputs() {
+  document.querySelectorAll('.ans-input').forEach(el => {
+    el.value = '';
+    el.classList.remove('correct', 'wrong');
+    el.disabled = false;
+  });
+  document.querySelectorAll('.ans-select').forEach(el => {
+    el.value = '';
+    el.classList.remove('correct', 'wrong');
+    el.disabled = false;
+  });
+  document.querySelectorAll('input[type="radio"]').forEach(el => {
+    el.checked = false;
+    el.disabled = false;
+  });
+  document.querySelectorAll('.radio-label').forEach(el => {
+    el.classList.remove('correct-opt', 'wrong-opt');
+  });
+  document.querySelectorAll('.feedback-badge').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.hint-panel').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.hint-step').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.sol-panel').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('[id^="btn-hint-q"]').forEach(el => el.textContent = '💡 Gợi ý từng bước');
+  document.getElementById('report-card').style.display = 'none';
+}
+
+function submitExam(auto = false) {
+  if (!auto && !confirm('Bạn có chắc chắn muốn nộp bài và chấm điểm toàn bộ đề không?')) return;
+  examSubmitted = true;
+  stopTimer();
+
+  let totalScore = 0;
+  let rowsHtml = '';
+  EXAM_DATA.questions.forEach((q, idx) => {
+    let qEarned = 0;
+    q.items.forEach(item => {
+      if (checkItem(item)) qEarned += item.points;
+    });
+    qEarned = Math.round(qEarned * 100) / 100;
+    totalScore += qEarned;
+
+    const fb = document.getElementById(`fb-q${idx}`);
+    fb.style.display = 'inline-block';
+    fb.className = 'feedback-badge ' + (qEarned === q.totalPoints ? 'fb-ok' : 'fb-err');
+    fb.innerHTML = `Đạt <strong>${qEarned.toFixed(2).replace('.', ',')} / ${q.totalPoints.toFixed(1).replace('.', ',')} điểm</strong>`;
+
+    rowsHtml += `<tr>
+      <td><strong>Câu ${q.num}</strong>: ${q.topic}</td>
+      <td>${q.totalPoints.toFixed(1).replace('.', ',')} đ</td>
+      <td><strong>${qEarned.toFixed(2).replace('.', ',')} đ</strong></td>
+      <td>${qEarned === q.totalPoints ? '✅ Hoàn thành tốt' : (qEarned > 0 ? '⚠️ Đạt một phần' : '❌ Cần ôn lại')}</td>
+    </tr>`;
+  });
+
+  totalScore = Math.round(totalScore * 100) / 100;
+  const studentName = document.getElementById('student-name').value.trim() || 'Học sinh tự luyện';
+  const studentClass = document.getElementById('student-class').value.trim() || 'Lớp 9';
+  const usedSeconds = (90 * 60) - timeLeft;
+  const usedMin = Math.floor(usedSeconds / 60);
+  const usedSec = usedSeconds % 60;
+  const timeStr = currentMode === 'exam' ? `${usedMin} phút ${usedSec} giây` : 'Chế độ Tự luyện không giới hạn';
+
+  let rank = '';
+  if (totalScore >= 8.0) rank = 'Giỏi – Nắm vững kiến thức trọng tâm Học kì I!';
+  else if (totalScore >= 6.5) rank = 'Khá – Cần rà soát thêm các bước biến đổi và hình học.';
+  else if (totalScore >= 5.0) rank = 'Trung bình – Cần luyện thêm dạng toán rút gọn, phương trình và hình học.';
+  else rank = 'Chưa đạt – Hãy mở Hướng dẫn giải chi tiết từng câu để ôn tập lại.';
+
+  document.getElementById('rep-exam-title').textContent = EXAM_DATA.title;
+  document.getElementById('rep-student').textContent = `${studentName} (${studentClass})`;
+  document.getElementById('rep-date').textContent = new Date().toLocaleString('vi-VN');
+  document.getElementById('rep-time').textContent = timeStr;
+  const scoreEl = document.getElementById('rep-score');
+  scoreEl.textContent = `${totalScore.toFixed(2).replace('.', ',')} / 10,0 điểm`;
+  scoreEl.className = 'score-big ' + (totalScore >= 6.5 ? 'high' : '');
+  document.getElementById('rep-rank').textContent = rank;
+  document.getElementById('rep-tbody').innerHTML = rowsHtml;
+
+  // Reveal practice buttons so student can review solutions after submitting exam
+  document.querySelectorAll('.practice-only').forEach(b => b.style.display = 'inline-flex');
+
+  const repCard = document.getElementById('report-card');
+  repCard.style.display = 'block';
+  repCard.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+
+</script>
+</body>
+</html>
